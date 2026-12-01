@@ -165,6 +165,9 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
 .home{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;margin-bottom:10px}
 .home:hover{color:var(--term)}
 .quiz-tag em{font-style:normal;color:var(--term)}
+.lessons .salink{display:grid;grid-template-columns:38px 1fr;align-items:baseline;gap:4px;padding:8px 10px;border-radius:8px;text-decoration:none;margin-top:8px;border:1px dashed var(--term)}
+.lessons .salink:hover{background:var(--chip)}
+.lessons .salink .no{color:var(--term)}
 .notes .je{font-family:var(--mono);font-size:13.5px;background:var(--zebra);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:6px 0 14px;max-width:520px}
 .notes .je div{display:grid;grid-template-columns:30px 1fr auto;gap:8px}
 .notes .je div.cr{padding-left:26px}
@@ -181,6 +184,8 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
   .lessons button{display:block;width:auto;background:var(--chip);padding:5px 11px;border-radius:999px;white-space:nowrap}
   .lessons .nm{display:none}
   .lessons .no{color:var(--fg);font-size:13px}
+  .lessons .salink{display:block;margin-top:0;padding:4px 11px;border-radius:999px;white-space:nowrap}
+  .lessons .salink .no{color:var(--term)}
   .lessons button[aria-current="true"]{background:var(--ink);box-shadow:none}
   .lessons button[aria-current="true"] .no{color:var(--bg)}
   .quiz-tag{display:none}
@@ -228,7 +233,7 @@ $('#brand').innerHTML=`${CFG.code} · ${CFG.short}<small>${CFG.sub}</small>`;
 $('#examtag').innerHTML=CFG.exams.map(x=>`<b>${x.label}</b> = ${x.units.length?x.units.map(pad).join(', '):'—'}${x.note?` <em>${x.note}</em>`:''}`).join('<br>');
 
 // lecture list
-$('#lessons').innerHTML=D.map(l=>`<li><button data-n="${l.n}"><span class="no">${pad(l.n)}</span><span class="nm">${l.en}<em>${l.zh}</em></span></button></li>`).join('');
+$('#lessons').innerHTML=D.map(l=>`<li><button data-n="${l.n}"><span class="no">${pad(l.n)}</span><span class="nm">${l.en}<em>${l.zh}</em></span></button></li>`).join('')+`<li><a class="salink" href="sa.html"><span class="no">SA</span><span class="nm">Short Answer Kit<em>简答题模板 · 脑图</em></span></a></li>`;
 $('#lessons').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n,viewName)});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(cur,b.dataset.v)});
 

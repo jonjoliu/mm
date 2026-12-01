@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>COMM 321 Short Answer Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column; mind map (wide SVG on desktop, tall SVG on phone), 4-move cards, clue cards grid, model answers colour-coded by move */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#13213a; --fg:#1d2433; --muted:#667085; --line:#e0e5ec;
+  --term:#c2006b; --chip:#e8ecf3; --th:#e9edf4; --zebra:#f8f9fb;
+  --g:#3f8a22; --g-bg:#eef7e6; --b:#1f5fa8; --b-bg:#eaf2fc; --y:#a77800; --y-bg:#fbf1d3; --m:#8a3fb0; --m-bg:#f4ecfa; --r:#c0392b; --r-bg:#fbe9e7;
+  --m1:#1f5fa8; --m1-bg:#dde9fa; --m2:#3f8a22; --m2-bg:#e3f2d8; --m3:#a77800; --m3-bg:#f8ebc4; --m4:#c2006b; --m4-bg:#f9dceb;
+  --display:"Archivo","Noto Sans SC",system-ui,sans-serif;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e131d; --panel:#161d2b; --ink:#e7ebf3; --fg:#d9dee8; --muted:#97a1b4; --line:#273044;
+  --term:#ff5aaa; --chip:#222b3c; --th:#1f2839; --zebra:#1a2231;
+  --g:#86c766; --g-bg:#18261a; --b:#8db8ee; --b-bg:#152236; --y:#e6bb4a; --y-bg:#3a3018; --m:#c99be6; --m-bg:#2a1d36; --r:#ff7b6b; --r-bg:#3a1f1d;
+  --m1:#8db8ee; --m1-bg:#1c3050; --m2:#86c766; --m2-bg:#1f3320; --m3:#e6bb4a; --m3-bg:#3d321a; --m4:#ff5aaa; --m4-bg:#43203a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e131d; --panel:#161d2b; --ink:#e7ebf3; --fg:#d9dee8; --muted:#97a1b4; --line:#273044;
+  --term:#ff5aaa; --chip:#222b3c; --th:#1f2839; --zebra:#1a2231;
+  --g:#86c766; --g-bg:#18261a; --b:#8db8ee; --b-bg:#152236; --y:#e6bb4a; --y-bg:#3a3018; --m:#c99be6; --m-bg:#2a1d36; --r:#ff7b6b; --r-bg:#3a1f1d;
+  --m1:#8db8ee; --m1-bg:#1c3050; --m2:#86c766; --m2-bg:#1f3320; --m3:#e6bb4a; --m3-bg:#3d321a; --m4:#ff5aaa; --m4-bg:#43203a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.7;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 70px}
+a{color:var(--term)}
+.nav{display:flex;gap:16px;font-family:var(--mono);font-size:12px}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--term)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--term);text-transform:uppercase;margin-top:22px}
+h1{font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(30px,5vw,44px);line-height:1.08;margin:4px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.pills span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13.5px}
+.pills b{color:var(--ink);font-variant-numeric:tabular-nums}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px;padding:0;list-style:none}
+.toc a{display:block;background:var(--chip);color:var(--fg);text-decoration:none;border-radius:999px;padding:3px 12px;font-size:13.5px}
+.toc a:hover{color:var(--term)}
+section{margin-top:44px}
+h2{font-family:var(--display);font-weight:800;font-size:23px;color:var(--ink);margin:0 0 12px;padding-top:14px;border-top:2px solid var(--ink);line-height:1.3;text-wrap:balance;scroll-margin-top:12px}
+h2 small{font-family:var(--body);font-weight:500;font-size:15px;color:var(--muted);margin-left:8px}
+h3{font-size:16px;color:var(--ink);margin:20px 0 8px}
+p{margin:0 0 10px}
+.prose{max-width:760px}
+b{color:var(--ink)}
+.muted{color:var(--muted);font-size:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.box.key{border-left:4px solid var(--term)}
+.box ol,.box ul{margin:4px 0 2px;padding-left:22px}.box li{margin-bottom:4px}
+.formula{font-family:var(--display);font-weight:800;font-size:clamp(18px,3vw,24px);color:var(--ink);text-align:center;margin:16px 0 4px;letter-spacing:-.01em}
+.formula span{padding:2px 10px;border-radius:8px}
+.formula .a1{background:var(--m1-bg);color:var(--m1)}.formula .a2{background:var(--m2-bg);color:var(--m2)}.formula .a3{background:var(--m3-bg);color:var(--m3)}.formula .a4{background:var(--m4-bg);color:var(--m4)}
+.formula i{font-style:normal;color:var(--muted);margin:0 4px}
+.fz{text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
+
+/* mind map */
+.mmwrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.mm{display:block;width:100%;height:auto;font-family:var(--body)}
+.mm.tall{display:none}
+.mmcen{fill:var(--ink)}
+.mmct{fill:var(--bg);font-family:var(--display);font-weight:800;font-size:16px}
+.mmcs{fill:var(--bg);font-size:12px;opacity:.8}
+.mmdot{fill:var(--term)}
+.mmdn{fill:#fff;font-family:var(--mono);font-size:11px;font-weight:500}
+.mmst{fill:var(--bg);font-weight:700;font-size:13px}
+.mmsz{fill:var(--bg);font-size:12px;opacity:.8}
+.mml{fill:none;stroke-width:2}
+.mmb{stroke-width:1.5}
+.mmh{font-weight:700;font-size:13.5px;fill:var(--ink)}
+.mmz{font-size:12px;fill:var(--muted)}
+.mmc{font-size:12px;fill:var(--fg)}
+.mmtagt{font-family:var(--mono);font-size:10.5px;fill:#fff}
+.c-g .mmb{fill:var(--g-bg);stroke:var(--g)} .c-g.mml{stroke:var(--g)} .c-g .mmtag{fill:var(--g)}
+.c-b .mmb{fill:var(--b-bg);stroke:var(--b)} .c-b.mml{stroke:var(--b)} .c-b .mmtag{fill:var(--b)}
+.c-y .mmb{fill:var(--y-bg);stroke:var(--y)} .c-y.mml{stroke:var(--y)} .c-y .mmtag{fill:var(--y)}
+.c-m .mmb{fill:var(--m-bg);stroke:var(--m)} .c-m.mml{stroke:var(--m)} .c-m .mmtag{fill:var(--m)}
+.c-r .mmb{fill:var(--r-bg);stroke:var(--r)} .c-r.mml{stroke:var(--r)} .c-r .mmtag{fill:var(--r)}
+.c-k.mml{stroke:var(--muted)}
+:root[data-theme="dark"] .mmtagt,:root[data-theme="dark"] .mmdn{fill:#0e131d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mmtagt,:root:not([data-theme="light"]) .mmdn{fill:#0e131d}}
+
+/* 4 moves */
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.move{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--mc);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.move .n{font-family:var(--mono);font-size:12px;color:var(--mc)}
+.move h3{margin:0;font-family:var(--display);font-size:20px;color:var(--mc)}
+.move .zh{font-size:14px;color:var(--muted);margin-top:-4px}
+.move .st{font-family:var(--mono);font-size:13px;background:var(--mbg);border-radius:6px;padding:6px 8px;color:var(--ink);line-height:1.5}
+.move .wd{font-size:13px}.move .wd b{font-variant-numeric:tabular-nums}
+.move .tip{font-size:13.5px;line-height:1.55}
+.move .bad{font-size:13px;color:var(--r)}
+.m1{--mc:var(--m1);--mbg:var(--m1-bg)}.m2{--mc:var(--m2);--mbg:var(--m2-bg)}.m3{--mc:var(--m3);--mbg:var(--m3-bg)}.m4{--mc:var(--m4);--mbg:var(--m4-bg)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--th);color:var(--ink);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+td .e{font-family:var(--mono);font-size:13px}
+
+/* clue cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:12px 14px}
+.c-g{--cc:var(--g);--cbg:var(--g-bg)}.c-b{--cc:var(--b);--cbg:var(--b-bg)}.c-y{--cc:var(--y);--cbg:var(--y-bg)}.c-m{--cc:var(--m);--cbg:var(--m-bg)}.c-r{--cc:var(--r);--cbg:var(--r-bg)}
+.ch{display:flex;align-items:baseline;gap:8px}
+.ch b{font-size:16px;flex:1}
+.cn{font-family:var(--mono);font-size:12px;color:#fff;background:var(--cc);border-radius:999px;min-width:22px;text-align:center;padding:0 6px}
+.lec{font-family:var(--mono);font-size:11.5px;color:var(--cc)}
+.cz{color:var(--muted);font-size:13.5px;margin:0 0 6px 30px}
+.card dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:14px;line-height:1.55}
+.card dt{font-size:12.5px;color:var(--cc);font-weight:700;padding-top:1px}
+.card dd{margin:0}
+.card dd.sig{font-family:var(--mono);font-size:12.5px;background:var(--cbg);border-radius:6px;padding:2px 6px}
+.card ul{margin:0;padding-left:16px}
+
+/* template */
+.tpl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:16px;line-height:2.05}
+.tpl .mv{padding:2px 4px;border-radius:5px}
+.slot{font-family:var(--mono);font-size:13.5px;border-bottom:2px dashed currentColor;padding:0 3px}
+.mv.c{background:var(--m1-bg)}.mv.c .slot{color:var(--m1)}
+.mv.f{background:var(--m2-bg)}.mv.f .slot{color:var(--m2)}
+.mv.e{background:var(--m3-bg)}.mv.e .slot{color:var(--m3)}
+.mv.x{background:var(--m4-bg)}.mv.x .slot{color:var(--m4)}
+.copy{margin-top:8px;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:4px 12px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* models */
+.model{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.model summary{cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:baseline;list-style:none}
+.model summary::-webkit-details-marker{display:none}
+.model summary::before{content:"▸";color:var(--term);transition:transform .15s}
+.model[open] summary::before{transform:rotate(90deg)}
+.mt{font-weight:700;color:var(--ink);flex:1}
+.wc{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.model .q{margin:0 16px 10px;font-size:14.5px;color:var(--fg)}
+.lab{font-family:var(--mono);color:var(--term);margin-right:4px}
+.model .ans{margin:0 16px 16px;font-size:15.5px;line-height:2}
+.ans .mv{padding:2px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* checklist */
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.chk li:last-child{border-bottom:0}
+.chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--term);flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.model summary::before{transition:none}}
+@media (max-width:860px){
+  .moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .mm.wide{display:none}.mm.tall{display:block}
+  .mmwrap{padding:6px}
+  .moves{grid-template-columns:1fr}
+  body{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><a href="./">← COMM 321 笔记</a><a href="../">所有课程</a></nav>
+<div class="eyebrow">COMM 321 · Quiz 2 · Short Answer</div>
+<h1>Short Answer Kit</h1>
+<p class="sub">简答题答题模板：看到题目 → 找线索 → 选理论 → 四步写完。</p>
+<div class="pills"><span><b>10</b> 题 × <b>3</b> 分 = <b>30 / 50</b> 分</span><span><b>50–100</b> words</span><span>每题约 <b>4</b> 分钟</span><span>范围 <b>L06–L10</b></span></div>
+<ul class="toc">
+<li><a href="#map">① 脑图</a></li><li><a href="#moves">② 四步法</a></li><li><a href="#read">③ 先审题</a></li><li><a href="#clues">④ 线索卡</a></li><li><a href="#tpl">⑤ 模板</a></li><li><a href="#models">⑥ 范文</a></li><li><a href="#english">⑦ 英语句型</a></li><li><a href="#check">⑧ 交卷前检查</a></li>
+</ul>
+
+<div class="box key prose">
+<b>原来的策略已经很好，这一版改进了 6 点：</b>
+<ol>
+<li><b>Concept 要加一句定义</b>：只写理论名字不够，跟一句 10 词左右的解释，证明你懂。</li>
+<li><b>Fact 要引用题目原话</b>：直接用题目里的人名、数字、动作，不要泛泛而谈。</li>
+<li><b>Fix 要具体</b>：写"谁 + 做什么 + 为什么"，最好给 2 个动作，而且要用同一个理论里的词（比如 Selling S2）。</li>
+<li><b>线索从 8 个扩到 11 个</b>：补上了 <b>奖励 vs 激励（Transactional / Transformational）</b>、<b>办公室政治</b>、<b>道德两难（Ethics）</b> 三类，这些在 L07–L08 都是重点。</li>
+<li><b>先看题目的动词</b>：Analyse、Explain why、Recommend 要的东西不一样，字数分配也不一样。</li>
+<li><b>一题只用 1 个主理论</b>（最多再加 1 个配角），写透比列 3 个理论更容易拿满分。</li>
+</ol>
+</div>
+
+<section id="map">
+<h2>① 一张脑图<small>中间是四步，外面是 11 种题目线索</small></h2>
+<div class="mmwrap"><svg class="mm wide" viewBox="0 0 1000 700" role="img" aria-label="Short answer mind map: 11 scenario clues around the four moves"><path class="mml c-g" d="M390,350 C310,350 348,62.0 278,62.0"/><g class="c-g"><rect class="mmb" x="20" y="20.0" width="258" height="84" rx="10"/><rect class="mmtag" x="234" y="28.0" width="36" height="17" rx="8"/><text class="mmtagt" x="252" y="40.0" text-anchor="middle">L06</text><text class="mmh" x="32" y="42.0">1. Dispute / tension</text><text class="mmz" x="32" y="60.0">冲突、吵架、气氛紧张</text><text class="mmc" x="32" y="79.0">Functional vs. dysfunctional</text><text class="mmc" x="32" y="94.0">TKI: 5 conflict styles</text></g><path class="mml c-g" d="M390,350 C310,350 348,177.2 278,177.2"/><g class="c-g"><rect class="mmb" x="20" y="135.2" width="258" height="84" rx="10"/><rect class="mmtag" x="234" y="143.2" width="36" height="17" rx="8"/><text class="mmtagt" x="252" y="155.2" text-anchor="middle">L06</text><text class="mmh" x="32" y="157.2">2. Deal / salary / offer</text><text class="mmz" x="32" y="175.2">谈判、薪资、价格</text><text class="mmc" x="32" y="194.2">BATNA · ZOPA</text><text class="mmc" x="32" y="209.2">Interests vs. positions</text></g><path class="mml c-b" d="M390,350 C310,350 348,292.4 278,292.4"/><g class="c-b"><rect class="mmb" x="20" y="250.4" width="258" height="84" rx="10"/><rect class="mmtag" x="234" y="258.4" width="36" height="17" rx="8"/><text class="mmtagt" x="252" y="270.4" text-anchor="middle">L07</text><text class="mmh" x="32" y="272.4">3. New / unwilling staff</text><text class="mmz" x="32" y="290.4">新员工、不会做、不想做</text><text class="mmc" x="32" y="309.4">Situational S1–S4 (readiness)</text><text class="mmc" x="32" y="324.4">Path-Goal</text></g><path class="mml c-b" d="M390,350 C310,350 348,407.6 278,407.6"/><g class="c-b"><rect class="mmb" x="20" y="365.6" width="258" height="84" rx="10"/><rect class="mmtag" x="234" y="373.6" width="36" height="17" rx="8"/><text class="mmtagt" x="252" y="385.6" text-anchor="middle">L07</text><text class="mmh" x="32" y="387.6">4. Rewards vs. inspiration</text><text class="mmz" x="32" y="405.6">奖励、目标、愿景</text><text class="mmc" x="32" y="424.6">Transactional vs.</text><text class="mmc" x="32" y="439.6">Transformational (4 I's)</text></g><path class="mml c-b" d="M390,350 C310,350 348,522.8 278,522.8"/><g class="c-b"><rect class="mmb" x="20" y="480.8" width="258" height="84" rx="10"/><rect class="mmtag" x="234" y="488.8" width="36" height="17" rx="8"/><text class="mmtagt" x="252" y="500.8" text-anchor="middle">L07</text><text class="mmh" x="32" y="502.8">5. Getting buy-in</text><text class="mmz" x="32" y="520.8">争取支持、说服别人</text><text class="mmc" x="32" y="539.8">Influence tactics</text><text class="mmc" x="32" y="554.8">Power sources</text></g><path class="mml c-b" d="M390,350 C310,350 348,638.0 278,638.0"/><g class="c-b"><rect class="mmb" x="20" y="596.0" width="258" height="84" rx="10"/><rect class="mmtag" x="234" y="604.0" width="36" height="17" rx="8"/><text class="mmtagt" x="252" y="616.0" text-anchor="middle">L07</text><text class="mmh" x="32" y="618.0">6. Office politics</text><text class="mmz" x="32" y="636.0">办公室政治、甩锅、拉关系</text><text class="mmc" x="32" y="655.0">Political behaviour</text><text class="mmc" x="32" y="670.0">形象 · 攻防 · 拉票 · 人情</text></g><path class="mml c-y" d="M610,350 C690,350 652,62.0 722,62.0"/><g class="c-y"><rect class="mmb" x="722" y="20.0" width="258" height="84" rx="10"/><rect class="mmtag" x="936" y="28.0" width="36" height="17" rx="8"/><text class="mmtagt" x="954" y="40.0" text-anchor="middle">L08</text><text class="mmh" x="734" y="42.0">7. Bad call / sunk cost</text><text class="mmz" x="734" y="60.0">错误决策、继续砸钱</text><text class="mmc" x="734" y="79.0">Biases (escalation, anchoring…)</text><text class="mmc" x="734" y="94.0">Groupthink · Rational model</text></g><path class="mml c-y" d="M610,350 C690,350 652,206.0 722,206.0"/><g class="c-y"><rect class="mmb" x="722" y="164.0" width="258" height="84" rx="10"/><rect class="mmtag" x="936" y="172.0" width="36" height="17" rx="8"/><text class="mmtagt" x="954" y="184.0" text-anchor="middle">L08</text><text class="mmh" x="734" y="186.0">8. Right vs. wrong</text><text class="mmz" x="734" y="204.0">道德两难、该不该做</text><text class="mmc" x="734" y="223.0">Utilitarian · Rights · Justice · Care</text><text class="mmc" x="734" y="238.0">3-question framework</text></g><path class="mml c-m" d="M610,350 C690,350 652,350.0 722,350.0"/><g class="c-m"><rect class="mmb" x="722" y="308.0" width="258" height="84" rx="10"/><rect class="mmtag" x="936" y="316.0" width="36" height="17" rx="8"/><text class="mmtagt" x="954" y="328.0" text-anchor="middle">L09</text><text class="mmh" x="734" y="330.0">9. Slow decisions / 2 bosses</text><text class="mmz" x="734" y="348.0">决策慢、两个上司</text><text class="mmc" x="734" y="367.0">Span · Centralization · Matrix</text><text class="mmc" x="734" y="382.0">Organic vs. mechanistic</text></g><path class="mml c-m" d="M610,350 C690,350 652,494.0 722,494.0"/><g class="c-m"><rect class="mmb" x="722" y="452.0" width="258" height="84" rx="10"/><rect class="mmtag" x="936" y="460.0" width="36" height="17" rx="8"/><text class="mmtagt" x="954" y="472.0" text-anchor="middle">L09</text><text class="mmh" x="734" y="474.0">10. Change fails</text><text class="mmz" x="734" y="492.0">变革失败、员工抵制</text><text class="mmc" x="734" y="511.0">Lewin · Kotter 8 steps</text><text class="mmc" x="734" y="526.0">Force field · Resistance</text></g><path class="mml c-r" d="M610,350 C690,350 652,638.0 722,638.0"/><g class="c-r"><rect class="mmb" x="722" y="596.0" width="258" height="84" rx="10"/><rect class="mmtag" x="936" y="604.0" width="36" height="17" rx="8"/><text class="mmtagt" x="954" y="616.0" text-anchor="middle">L10</text><text class="mmh" x="734" y="618.0">11. How it feels here</text><text class="mmz" x="734" y="636.0">公司氛围、文化、新人适应</text><text class="mmc" x="734" y="655.0">CVF · Goffee &amp; Jones</text><text class="mmc" x="734" y="670.0">Artifacts · Socialization</text></g><rect class="mmcen" x="390" y="258" width="220" height="184" rx="16"/><text class="mmct" x="500" y="290" text-anchor="middle">SCENARIO 题目</text><text class="mmcs" x="500" y="310" text-anchor="middle">1 找 Clue → 2 选 Concept</text><circle class="mmdot" cx="420" cy="332" r="8"/><text class="mmdn" x="420" y="336" text-anchor="middle">1</text><text class="mmst" x="436" y="336">Concept</text><text class="mmsz" x="504" y="336">这是什么理论</text><circle class="mmdot" cx="420" cy="356" r="8"/><text class="mmdn" x="420" y="360" text-anchor="middle">2</text><text class="mmst" x="436" y="360">Fact</text><text class="mmsz" x="504" y="360">题目哪句话</text><circle class="mmdot" cx="420" cy="380" r="8"/><text class="mmdn" x="420" y="384" text-anchor="middle">3</text><text class="mmst" x="436" y="384">Effect</text><text class="mmsz" x="504" y="384">影响行为/绩效</text><circle class="mmdot" cx="420" cy="404" r="8"/><text class="mmdn" x="420" y="408" text-anchor="middle">4</text><text class="mmst" x="436" y="408">Fix</text><text class="mmsz" x="504" y="408">经理该怎么做</text></svg><svg class="mm tall" viewBox="0 0 380 1040" role="img" aria-label="Short answer mind map (phone layout)"><rect class="mmcen" x="20" y="10" width="340" height="112" rx="14"/><text class="mmct" x="190.0" y="36" text-anchor="middle">SCENARIO 题目 → 找 Clue</text><circle class="mmdot" cx="40" cy="60" r="8"/><text class="mmdn" x="40" y="64" text-anchor="middle">1</text><text class="mmst" x="54" y="64">Concept</text><text class="mmsz" x="116" y="64">这是什么理论</text><circle class="mmdot" cx="200" cy="60" r="8"/><text class="mmdn" x="200" y="64" text-anchor="middle">2</text><text class="mmst" x="214" y="64">Fact</text><text class="mmsz" x="276" y="64">题目哪句话</text><circle class="mmdot" cx="40" cy="90" r="8"/><text class="mmdn" x="40" y="94" text-anchor="middle">3</text><text class="mmst" x="54" y="94">Effect</text><text class="mmsz" x="116" y="94">影响行为/绩效</text><circle class="mmdot" cx="200" cy="90" r="8"/><text class="mmdn" x="200" y="94" text-anchor="middle">4</text><text class="mmst" x="214" y="94">Fix</text><text class="mmsz" x="276" y="94">经理该怎么做</text><path class="mml c-k" d="M34,122 L34,985.0"/><path class="mml c-g" d="M34,185.0 L54,185.0"/><g class="c-g"><rect class="mmb" x="54" y="150" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="157" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="169" text-anchor="middle">L06</text><text class="mmh" x="64" y="170">1. Dispute / tension</text><text class="mmc" x="64" y="189">Functional vs. dysfunctional</text><text class="mmc" x="64" y="204">TKI: 5 conflict styles</text></g><path class="mml c-g" d="M34,265.0 L54,265.0"/><g class="c-g"><rect class="mmb" x="54" y="230" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="237" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="249" text-anchor="middle">L06</text><text class="mmh" x="64" y="250">2. Deal / salary / offer</text><text class="mmc" x="64" y="269">BATNA · ZOPA</text><text class="mmc" x="64" y="284">Interests vs. positions</text></g><path class="mml c-b" d="M34,345.0 L54,345.0"/><g class="c-b"><rect class="mmb" x="54" y="310" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="317" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="329" text-anchor="middle">L07</text><text class="mmh" x="64" y="330">3. New / unwilling staff</text><text class="mmc" x="64" y="349">Situational S1–S4 (readiness)</text><text class="mmc" x="64" y="364">Path-Goal</text></g><path class="mml c-b" d="M34,425.0 L54,425.0"/><g class="c-b"><rect class="mmb" x="54" y="390" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="397" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="409" text-anchor="middle">L07</text><text class="mmh" x="64" y="410">4. Rewards vs. inspiration</text><text class="mmc" x="64" y="429">Transactional vs.</text><text class="mmc" x="64" y="444">Transformational (4 I's)</text></g><path class="mml c-b" d="M34,505.0 L54,505.0"/><g class="c-b"><rect class="mmb" x="54" y="470" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="477" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="489" text-anchor="middle">L07</text><text class="mmh" x="64" y="490">5. Getting buy-in</text><text class="mmc" x="64" y="509">Influence tactics</text><text class="mmc" x="64" y="524">Power sources</text></g><path class="mml c-b" d="M34,585.0 L54,585.0"/><g class="c-b"><rect class="mmb" x="54" y="550" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="557" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="569" text-anchor="middle">L07</text><text class="mmh" x="64" y="570">6. Office politics</text><text class="mmc" x="64" y="589">Political behaviour</text><text class="mmc" x="64" y="604">形象 · 攻防 · 拉票 · 人情</text></g><path class="mml c-y" d="M34,665.0 L54,665.0"/><g class="c-y"><rect class="mmb" x="54" y="630" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="637" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="649" text-anchor="middle">L08</text><text class="mmh" x="64" y="650">7. Bad call / sunk cost</text><text class="mmc" x="64" y="669">Biases (escalation, anchoring…)</text><text class="mmc" x="64" y="684">Groupthink · Rational model</text></g><path class="mml c-y" d="M34,745.0 L54,745.0"/><g class="c-y"><rect class="mmb" x="54" y="710" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="717" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="729" text-anchor="middle">L08</text><text class="mmh" x="64" y="730">8. Right vs. wrong</text><text class="mmc" x="64" y="749">Utilitarian · Rights · Justice · Care</text><text class="mmc" x="64" y="764">3-question framework</text></g><path class="mml c-m" d="M34,825.0 L54,825.0"/><g class="c-m"><rect class="mmb" x="54" y="790" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="797" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="809" text-anchor="middle">L09</text><text class="mmh" x="64" y="810">9. Slow decisions / 2 bosses</text><text class="mmc" x="64" y="829">Span · Centralization · Matrix</text><text class="mmc" x="64" y="844">Organic vs. mechanistic</text></g><path class="mml c-m" d="M34,905.0 L54,905.0"/><g class="c-m"><rect class="mmb" x="54" y="870" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="877" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="889" text-anchor="middle">L09</text><text class="mmh" x="64" y="890">10. Change fails</text><text class="mmc" x="64" y="909">Lewin · Kotter 8 steps</text><text class="mmc" x="64" y="924">Force field · Resistance</text></g><path class="mml c-r" d="M34,985.0 L54,985.0"/><g class="c-r"><rect class="mmb" x="54" y="950" width="320" height="70" rx="9"/><rect class="mmtag" x="332" y="957" width="34" height="16" rx="8"/><text class="mmtagt" x="349" y="969" text-anchor="middle">L10</text><text class="mmh" x="64" y="970">11. How it feels here</text><text class="mmc" x="64" y="989">CVF · Goffee &amp; Jones</text><text class="mmc" x="64" y="1004">Artifacts · Socialization</text></g></svg></div>
+<p class="muted" style="margin-top:8px">颜色 = 哪一课：<span style="color:var(--g)">■ L06</span>　<span style="color:var(--b)">■ L07</span>　<span style="color:var(--y)">■ L08</span>　<span style="color:var(--m)">■ L09</span>　<span style="color:var(--r)">■ L10</span>。考试时在脑子里过一遍：题目像哪一格？</p>
+</section>
+
+<section id="moves">
+<h2>② 四步答题法 4 Moves</h2>
+<div class="formula"><span class="a1">Concept</span><i>→</i><span class="a2">Fact</span><i>→</i><span class="a3">Effect</span><i>→</i><span class="a4">Fix</span></div>
+<p class="fz">理论 → 事实 → 影响 → 解决　·　大约 15 + 25 + 20 + 25 ≈ 85 words</p>
+<div class="moves">
+<div class="move m1"><span class="n">MOVE 1 · ~15 words</span><h3>Concept</h3><span class="zh">点名理论 + 一句定义</span>
+<div class="st">This is an example of [concept], which means [short definition].</div>
+<div class="tip">用课上的<b>原词</b>，拼写要对。定义用自己的简单英语。</div>
+<div class="bad">✗ 只写 "This is conflict."</div></div>
+<div class="move m2"><span class="n">MOVE 2 · ~25 words</span><h3>Fact</h3><span class="zh">联系题目里的事实</span>
+<div class="st">In this scenario, [name / fact from the question], so [link to concept].</div>
+<div class="tip">抄题目里的人名、数字、动作。这一步证明你在<b>分析</b>，不是背书。</div>
+<div class="bad">✗ 只讲理论，不提题目</div></div>
+<div class="move m3"><span class="n">MOVE 3 · ~20 words</span><h3>Effect</h3><span class="zh">对行为 / 绩效的影响</span>
+<div class="st">As a result, this may [lower motivation / cause errors / hurt performance].</div>
+<div class="tip">写清楚影响到<b>谁</b>、影响<b>什么</b>：员工、团队还是公司；动机、满意度、绩效。</div>
+<div class="bad">✗ "This is bad."</div></div>
+<div class="move m4"><span class="n">MOVE 4 · ~25 words</span><h3>Fix</h3><span class="zh">具体的解决方案</span>
+<div class="st">The manager should [action 1] and [action 2], because [reason].</div>
+<div class="tip">给 <b>2 个动作</b>，用<b>同一个理论</b>里的词（S2 Selling、Kotter step 1…）。</div>
+<div class="bad">✗ "They should communicate better."</div></div>
+</div>
+<p class="muted" style="margin-top:10px">评分细则课上没有公布。按 3 分的题型推测，大概是：理论用对 · 联系了案例 · 影响和解决方案合理，各占一部分。所以四步缺一步，就可能丢一分。</p>
+</section>
+
+<section id="read" class="prose">
+<h2>③ 动笔前 30 秒：先审题</h2>
+<div class="box"><ol>
+<li><b>圈动词</b>：题目让你做什么？（看下表）</li>
+<li><b>圈线索词</b>：题目里哪几个词像脑图上的某一格？→ 选 <b>1 个主理论</b></li>
+<li><b>圈 1–2 句事实</b>：等一下 Move 2 直接引用</li>
+</ol></div>
+<div class="tw"><table>
+<tr><th>题目动词</th><th>它要什么</th><th>字数怎么分</th></tr>
+<tr><td><span class="e">Analyse</span></td><td>四步都要，重点在 Fact + Effect</td><td>Concept 15 · Fact 30 · Effect 25 · Fix 15</td></tr>
+<tr><td><span class="e">Explain why…</span></td><td>为什么会这样 → 理论 + 原因</td><td>Concept 20 · Fact 30 · Effect 25 · Fix 10</td></tr>
+<tr><td><span class="e">Recommend / What should…</span></td><td>重点在 Fix，给 2 个具体动作</td><td>Concept 15 · Fact 20 · Effect 15 · Fix 35</td></tr>
+<tr><td><span class="e">Compare / Which is better</span></td><td>两个概念各一句，再说哪个更适合这个情境</td><td>A 25 · B 25 · 哪个更好 + 原因 35</td></tr>
+</table></div>
+</section>
+
+<section id="clues">
+<h2>④ 11 张线索卡<small>Clue → Concept → Effect → Fix</small></h2>
+<p class="prose">每张卡就是一道题的骨架。Effect 和 Fix 都写成了可以直接用的英文句子，考试时换成题目里的人名就行。</p>
+<div class="cards">
+<div class="card c-g"><div class="ch"><span class="cn">1</span><b>Dispute / tension</b><span class="lec">L06</span></div>
+<div class="cz">冲突、吵架、气氛紧张</div>
+<dl><dt>看到这些词</dt><dd class="sig">argue, disagree, tension, personal attacks, won't talk</dd>
+<dt>Concept</dt><dd>Functional vs. dysfunctional conflict · TKI 5 styles</dd>
+<dt>Effect</dt><dd>This may lower trust and cohesion, delay work and hurt team performance.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should refocus the discussion on the issue, not the person.</li><li>The manager should use collaboration (TKI) because the issue matters to both sides.</li></ul></dd></dl></div>
+<div class="card c-g"><div class="ch"><span class="cn">2</span><b>Deal / salary / offer</b><span class="lec">L06</span></div>
+<div class="cz">谈判、薪资、价格</div>
+<dl><dt>看到这些词</dt><dd class="sig">offer, salary, price, contract, walk away, counter-offer</dd>
+<dt>Concept</dt><dd>BATNA · ZOPA · Interests vs. positions · Distributive vs. integrative</dd>
+<dt>Effect</dt><dd>They may accept a bad deal or walk away from a good one.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should know the BATNA and set a resistance point.</li><li>The manager should focus on interests, not positions, to expand the pie (integrative).</li></ul></dd></dl></div>
+<div class="card c-b"><div class="ch"><span class="cn">3</span><b>New / unwilling staff</b><span class="lec">L07</span></div>
+<div class="cz">新员工、不会做、不想做</div>
+<dl><dt>看到这些词</dt><dd class="sig">new hire, unsure, lacks skills, eager, unmotivated, stressed</dd>
+<dt>Concept</dt><dd>Situational Leadership S1–S4 (readiness) · Path-Goal</dd>
+<dt>Effect</dt><dd>The wrong style may cause errors, stress and lower motivation.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should match the style to readiness (e.g. Selling S2 for unable but willing staff).</li><li>The manager should use directive or supportive behaviour to remove obstacles (Path-Goal).</li></ul></dd></dl></div>
+<div class="card c-b"><div class="ch"><span class="cn">4</span><b>Rewards vs. inspiration</b><span class="lec">L07</span></div>
+<div class="cz">奖励、目标、愿景</div>
+<dl><dt>看到这些词</dt><dd class="sig">targets, bonus, commission, vision, inspire, big change</dd>
+<dt>Concept</dt><dd>Transactional vs. Transformational (4 I's) · Manager vs. leader</dd>
+<dt>Effect</dt><dd>Rewards alone may get compliance, but not long-term commitment.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should use contingent reward for clear short-term targets.</li><li>The manager should add a vision and individual consideration for long-term change.</li></ul></dd></dl></div>
+<div class="card c-b"><div class="ch"><span class="cn">5</span><b>Getting buy-in</b><span class="lec">L07</span></div>
+<div class="cz">争取支持、说服别人</div>
+<dl><dt>看到这些词</dt><dd class="sig">convince, persuade, support, resist, comply, approve</dd>
+<dt>Concept</dt><dd>Influence tactics (commitment / compliance / resistance) · Power sources</dd>
+<dt>Effect</dt><dd>Pressure or legitimating may get compliance or resistance, not commitment.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should use inspirational appeals or consultation to build commitment.</li><li>The manager should rely on expert or referent power, not only legitimate power.</li></ul></dd></dl></div>
+<div class="card c-b"><div class="ch"><span class="cn">6</span><b>Office politics</b><span class="lec">L07</span></div>
+<div class="cz">办公室政治、甩锅、拉关系</div>
+<dl><dt>看到这些词</dt><dd class="sig">blame, hide information, favours, lunch with VP, alliances</dd>
+<dt>Concept</dt><dd>Political behaviour (形象 · 攻防 · 拉票 · 人情) · Controlling politics</dd>
+<dt>Effect</dt><dd>This may create distrust, unfair decisions and lower morale.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should keep employees informed and make criteria transparent.</li><li>The manager should be a good role model and set norms against self-serving politics.</li></ul></dd></dl></div>
+<div class="card c-y"><div class="ch"><span class="cn">7</span><b>Bad call / sunk cost</b><span class="lec">L08</span></div>
+<div class="cz">错误决策、继续砸钱</div>
+<dl><dt>看到这些词</dt><dd class="sig">kept investing, "I knew it", first number, everyone agreed quickly</dd>
+<dt>Concept</dt><dd>Biases (escalation, anchoring, confirmation…) · Groupthink · Rational model</dd>
+<dt>Effect</dt><dd>This may waste money and hide better options.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should set a stop point and ask a neutral person to review.</li><li>The manager should invite dissent (devil's advocate) and use the rational model / decision matrix.</li></ul></dd></dl></div>
+<div class="card c-y"><div class="ch"><span class="cn">8</span><b>Right vs. wrong</b><span class="lec">L08</span></div>
+<div class="cz">道德两难、该不该做</div>
+<dl><dt>看到这些词</dt><dd class="sig">pressure, hide, bribe, fair, rights, lay off, privacy</dd>
+<dt>Concept</dt><dd>Ethics criteria: utilitarian · rights · justice · care · 3-question framework</dd>
+<dt>Effect</dt><dd>An unethical choice may damage trust, reputation and morale.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should ask three questions: is it self-serving, does it respect rights, and is it fair.</li><li>The manager should choose the option that passes all three questions.</li></ul></dd></dl></div>
+<div class="card c-m"><div class="ch"><span class="cn">9</span><b>Slow decisions / too many bosses</b><span class="lec">L09</span></div>
+<div class="cz">决策慢、两个上司</div>
+<dl><dt>看到这些词</dt><dd class="sig">approvals, layers, two managers, red tape, rigid rules</dd>
+<dt>Concept</dt><dd>Span of control · Centralization · Matrix (dual command) · Organic vs. mechanistic</dd>
+<dt>Effect</dt><dd>This may slow decisions, cause confusion and lower motivation.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should widen the span and decentralize decisions to the front line.</li><li>The manager should clarify reporting lines; use an organic structure for innovation.</li></ul></dd></dl></div>
+<div class="card c-m"><div class="ch"><span class="cn">10</span><b>Change fails</b><span class="lec">L09</span></div>
+<div class="cz">变革失败、员工抵制</div>
+<dl><dt>看到这些词</dt><dd class="sig">new system ignored, old habits return, fear, rumours</dd>
+<dt>Concept</dt><dd>Lewin (unfreeze-move-refreeze) · Kotter 8 steps · Force field · Resistance</dd>
+<dt>Effect</dt><dd>This may create resistance, and people may slip back to old routines.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should create urgency and communicate the vision for buy-in.</li><li>The manager should build a guiding coalition, get short-term wins and anchor the change in culture.</li></ul></dd></dl></div>
+<div class="card c-r"><div class="ch"><span class="cn">11</span><b>How it feels here</b><span class="lec">L10</span></div>
+<div class="cz">公司氛围、文化、新人适应</div>
+<dl><dt>看到这些词</dt><dd class="sig">friendly, cut-throat, family-like, rules, new hire shocked, values</dd>
+<dt>Concept</dt><dd>CVF (clan · adhocracy · market · hierarchy) · Goffee &amp; Jones · Artifacts · Socialization</dd>
+<dt>Effect</dt><dd>A poor fit may lower commitment and increase turnover.</dd>
+<dt>Fix</dt><dd><ul><li>The manager should select people who fit and have leaders model the culture.</li><li>The manager should improve onboarding so new hires move from encounter to metamorphosis.</li></ul></dd></dl></div>
+</div>
+</section>
+
+<section id="tpl">
+<h2>⑤ 万能模板<small>背下来，考试时填空</small></h2>
+<div class="tpl" id="tpltext"><span class="mv c">This situation is an example of <span class="slot">[concept]</span>, which means <span class="slot">[short definition]</span>.</span> <span class="mv f">In this scenario, <span class="slot">[fact from the question]</span>, so <span class="slot">[link to the concept]</span>.</span> <span class="mv e">As a result, this may <span class="slot">[effect on behaviour / performance]</span>.</span> <span class="mv x">To improve the situation, the manager should <span class="slot">[action 1]</span> and <span class="slot">[action 2]</span>, because <span class="slot">[reason]</span>.</span></div>
+<button class="copy" id="copybtn" type="button">复制英文模板</button>
+<div class="legend"><span><i style="background:var(--m1-bg);border:1px solid var(--m1)"></i>Concept</span><span><i style="background:var(--m2-bg);border:1px solid var(--m2)"></i>Fact</span><span><i style="background:var(--m3-bg);border:1px solid var(--m3)"></i>Effect</span><span><i style="background:var(--m4-bg);border:1px solid var(--m4)"></i>Fix</span></div>
+<p class="muted prose" style="margin-top:10px">和原来的模板比：Concept 多了一句定义；Fact 多了 "so…" 把事实和理论连起来；Fix 多了第二个动作和 because。最后那句 "This can help the team work better" 删掉了，它不加分，只占字数。</p>
+</section>
+
+<section id="models">
+<h2>⑥ 4 篇范文<small>颜色 = 四步</small></h2>
+<div class="legend" style="margin-bottom:6px"><span><i style="background:var(--m1-bg);border:1px solid var(--m1)"></i>Concept</span><span><i style="background:var(--m2-bg);border:1px solid var(--m2)"></i>Fact</span><span><i style="background:var(--m3-bg);border:1px solid var(--m3)"></i>Effect</span><span><i style="background:var(--m4-bg);border:1px solid var(--m4)"></i>Fix</span></div>
+<details class="model" open><summary><span class="mt">L06 · Dispute / tension</span><span class="wc">87 words</span></summary>
+<p class="q"><b class="lab">Q</b> Two marketing team members keep arguing about how to spend the campaign budget. The arguments have become personal, and the team has missed two deadlines. <b>Analyse the situation and recommend what the manager should do.</b></p>
+<p class="ans"><span class="mv c">This is dysfunctional conflict, which is aimed at the person rather than the issue.</span> <span class="mv f">In this scenario, the budget debate has become personal, so the two members attack each other instead of solving the problem.</span> <span class="mv e">This lowers trust and cohesion, and the two missed deadlines show that team performance is falling.</span> <span class="mv x">The manager should use the collaboration style from the TKI, because the budget is important to both sides. She should refocus the meeting on the issue and on both members' interests to find a win-win solution.</span></p></details>
+<details class="model"><summary><span class="mt">L07 · New / unwilling staff</span><span class="wc">78 words</span></summary>
+<p class="q"><b class="lab">Q</b> A new analyst is unsure how to use the reporting system, but she is eager to learn. Her manager gives her full freedom to work on her own, and her first reports are full of errors. <b>Using a leadership theory, explain the problem and suggest a better approach.</b></p>
+<p class="ans"><span class="mv c">This relates to Situational Leadership, which matches the leader's style to the follower's readiness.</span> <span class="mv f">In this scenario, the analyst is unable but willing: she lacks system skills but is eager to learn. The manager is using Delegating (S4), which only fits able and willing staff.</span> <span class="mv e">As a result, she gets no guidance, makes errors and may lose confidence.</span> <span class="mv x">The manager should use Selling (S2): give clear instructions and also encourage her, then reduce direction as her ability grows.</span></p></details>
+<details class="model"><summary><span class="mt">L08 · Bad call / sunk cost</span><span class="wc">78 words</span></summary>
+<p class="q"><b class="lab">Q</b> A manager keeps putting money into a product he launched, even though sales have dropped for three quarters. In meetings, his team quickly agrees with him. <b>Analyse his decision-making.</b></p>
+<p class="ans"><span class="mv c">This is escalation of commitment: increasing commitment to a decision despite evidence that it is wrong.</span> <span class="mv f">In this scenario, the manager launched the product himself, so he keeps funding it after three quarters of falling sales. The team's quick agreement also suggests groupthink.</span> <span class="mv e">As a result, the firm wastes money and ignores better options.</span> <span class="mv x">The company should set a clear stop point, ask a neutral person to review the project, and invite the team to challenge the decision.</span></p></details>
+<details class="model"><summary><span class="mt">L09 · Change fails</span><span class="wc">80 words</span></summary>
+<p class="q"><b class="lab">Q</b> A hospital introduces a new scheduling system. Leaders send one email about it and launch it a week later. Two months on, many nurses still use paper schedules. <b>Why did the change fail? What should leaders do?</b></p>
+<p class="ans"><span class="mv c">The change failed because leaders skipped key steps of Kotter's eight-step model.</span> <span class="mv f">In this scenario, they sent only one email, so they did not create a sense of urgency or communicate the vision for buy-in.</span> <span class="mv e">The nurses do not understand why the change matters, so they resist it and go back to paper. This wastes time and lowers efficiency.</span> <span class="mv x">Leaders should explain the urgency, build a guiding coalition of respected nurses, give training to empower staff, and celebrate short-term wins.</span></p></details>
+<p class="muted">题目是我编的练习题，不是真题。先自己按四步写，再点开对照。</p>
+</section>
+
+<section id="english" class="prose">
+<h2>⑦ 英语句型<small>短句、简单词也能拿满分</small></h2>
+<div class="tw"><table>
+<tr><th>步骤</th><th>可以用的句子</th></tr>
+<tr><td style="color:var(--m1)">Concept</td><td>This is an example of… · This relates to… · This situation shows… , which means…</td></tr>
+<tr><td style="color:var(--m2)">Fact</td><td>In this scenario, … · For example, [name] … · This is shown when …</td></tr>
+<tr><td style="color:var(--m3)">Effect</td><td>As a result, … · This may lead to … · Because of this, employees may …</td></tr>
+<tr><td style="color:var(--m4)">Fix</td><td>The manager should … · To improve this, … · First, … Second, …</td></tr>
+</table></div>
+<h3>常用影响词（Effect）</h3>
+<p><span class="e">lower motivation · lower job satisfaction · cause stress · reduce trust · hurt team cohesion · cause errors · miss deadlines · waste money · slow down decisions · increase turnover · create resistance</span></p>
+<h3>写作小贴士</h3>
+<ul>
+<li>一句话不超过 20 个词。<b>4–5 句</b>就够 80 词。</li>
+<li>用现在时：<i>is, shows, may lead to, should</i>。</li>
+<li>主语清楚：<i>The manager / The team / Employees</i>，少用 <i>it / they</i>。</li>
+<li>理论名称照抄课上原词，不要自己改说法（spelling counts 的习惯在简答题也有用）。</li>
+<li>不会的词就换简单的说：<i>"hurt performance"</i> 比一个拼错的高级词更安全。</li>
+</ul>
+</section>
+
+<section id="check" class="prose">
+<h2>⑧ 交卷前 20 秒检查</h2>
+<ul class="chk">
+<li><input type="checkbox" aria-label="done"><span>写了 <b>理论名称</b>（原词、拼写正确）+ 一句定义</span></li>
+<li><input type="checkbox" aria-label="done"><span>用了 <b>题目里的事实</b>（人名 / 数字 / 动作）</span></li>
+<li><input type="checkbox" aria-label="done"><span>说了 <b>对行为或绩效的影响</b></span></li>
+<li><input type="checkbox" aria-label="done"><span>给了 <b>具体的解决方案</b>，最好 2 个动作</span></li>
+<li><input type="checkbox" aria-label="done"><span>回答了题目的 <b>动词</b>（Analyse / Explain / Recommend）</span></li>
+<li><input type="checkbox" aria-label="done"><span>字数在 <b>50–100</b> 之间（4–5 句）</span></li>
+</ul>
+<div class="two">
+<div class="box"><b>时间分配（60 分钟）</b><ul>
+<li>选择 + 填空 20 题：约 <b>15 分钟</b></li>
+<li>简答 10 题：约 <b>40 分钟</b>（每题 4 分钟）</li>
+<li>检查：<b>5 分钟</b></li></ul>
+<p class="muted" style="margin:6px 0 0">简答题占总分 60%，时间要留给它。</p></div>
+<div class="box"><b>常见失分</b><ul>
+<li>列了 3 个理论，但都没联系题目</li>
+<li>只写影响，没写解决方案</li>
+<li>Fix 太空："communicate better"</li>
+<li>写了 L01–L05 的理论，却漏了 L06–L10 的主理论</li></ul></div>
+</div>
+</section>
+
+</div>
+<script>
+document.getElementById('copybtn').addEventListener('click',function(){
+  var t=document.getElementById('tpltext').innerText.replace(/\s+/g,' ').trim();
+  var b=this;function ok(){b.textContent='已复制 ✓';setTimeout(function(){b.textContent='复制英文模板'},1500)}
+  try{navigator.clipboard.writeText(t).then(ok,function(){})}catch(e){}
+});
+</script>
+</body>
+</html>
