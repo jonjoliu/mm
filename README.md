@@ -4,7 +4,7 @@ Personal study site for UBC Sauder 2026W1 — https://jonjo.cc
 
 | Course | Folder | Content |
 |---|---|---|
-| COMM 320 Financial Accounting | `comm320/` | Units 1–10 (Ch 1–11) |
+| COMM 320 Financial Accounting | `comm320/` · Final review walkthrough (`comm320/final-review.html`) | Units 1–10 (Ch 1–11) |
 | COMM 321 Organizational Behaviour | `comm321/` | Lectures L01–L10 · Short Answer Kit (`comm321/sa.html`) |
 | CRWR 209 Creative Writing | `crwr209/` | Weeks 2–8 |
 
