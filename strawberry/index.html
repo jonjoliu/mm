@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>温室草莓成本测算 · Strawberry Cost Model</title>
+<title>集装箱草莓成本测算 · Strawberry Cost Model</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -70,9 +70,9 @@ button:hover{border-color:var(--term)}
 <body>
 <div class="wrap">
 <a class="back" href="../">← 返回首页</a>
-<div class="eyebrow">Project · Vancouver Greenhouse Strawberries</div>
-<h1>温室草莓成本测算</h1>
-<p class="lead">填入你的面积、产量和各项报价，右边会自动算出每盒成本、各渠道保本价和全年利润。默认值只是示例，请换成你自己拿到的报价。数据只保存在这台设备的浏览器里。</p>
+<div class="eyebrow">Project · Vancouver Container-Farm Strawberries</div>
+<h1>集装箱草莓成本测算</h1>
+<p class="lead">填入你的集装箱数、株数、产量和各项报价，右边会自动算出每盒成本、各渠道保本价和全年利润。默认值只是示例，请换成你自己拿到的报价。数据只保存在这台设备的浏览器里。</p>
 
 <div class="layout">
 <div id="form"></div>
@@ -127,38 +127,38 @@ button:hover{border-color:var(--term)}
 <script>
 const SECTIONS = [
  {t:"① 规模与产量", sub:"决定分母", f:[
-  ["area","温室面积","m²",2000,"种植区面积"],
-  ["density","种植密度","株/m²",10,"高架栽培一般 8–12"],
-  ["yieldG","每株年产量","克",800,"补光温室全年常见 600–1000 克，第一年保守估"],
+  ["containers","集装箱数量","个",5,""],
+  ["plants","总株数","株",5000,"5 个箱子合计，每箱约 1000 株"],
+  ["yieldG","每株年产量","克",600,"全人工光集装箱，第一年保守估"],
   ["gradeOk","可售比例（分级后）","%",85,"畸形果、小果扣掉"],
   ["loss","采后损耗","%",10,"运输、冷藏、卖不掉的"],
   ["boxG","每盒克数","克",250,"8 颗大果约 250 克"],
  ]},
  {t:"② 固定成本", sub:"每年", f:[
-  ["capex","温室与设备总投资","$",800000,"大棚、栽培槽、LED、锅炉/热泵、环控、冷库"],
-  ["life","折旧年限","年",12,""],
-  ["rent","土地租金 / 房产税","$/年",40000,""],
-  ["insure","保险","$/年",10000,"作物险、财产险、责任险"],
-  ["interest","贷款利息","$/年",30000,""],
-  ["cert","认证与执照","$/年",5000,"CanadaGAP 等"],
-  ["admin","管理费用","$/年",24000,"会计、律师、办公、车辆"],
+  ["capex","集装箱与设备总投资","$",500000,"5 个箱体、LED、空调除湿、营养液系统、冷柜"],
+  ["life","折旧年限","年",10,""],
+  ["rent","场地租金","$/年",18000,"放 5 个箱子的场地"],
+  ["insure","保险","$/年",6000,"作物险、财产险、责任险"],
+  ["interest","贷款利息","$/年",15000,""],
+  ["cert","认证与执照","$/年",3000,"CanadaGAP 等"],
+  ["admin","管理费用","$/年",12000,"会计、律师、办公、车辆"],
   ["owner","你自己的工资","$/年",60000,"一定要算进去"],
  ]},
  {t:"③ 种植变动成本", sub:"每年", f:[
   ["plantCost","种苗单价","$/株",1.5,"亚洲精品品种会更贵"],
   ["replant","每年换苗次数","次",1,""],
-  ["media","基质、肥料、水","$/m²/年",15,""],
-  ["bio","授粉 + 生物防治","$/年",15000,"熊蜂箱、捕食螨"],
-  ["heat","暖气（天然气）","$/年",70000,"冬季占大头"],
-  ["light","补光电费","$/年",50000,"LED 补光"],
-  ["co2","CO₂ 及其他能源","$/年",8000,""],
+  ["media","基质、营养液、水","$/株/年",0.6,""],
+  ["bio","授粉 + 生物防治","$/年",4000,"熊蜂或人工授粉、捕食螨"],
+  ["kwh","每个集装箱日耗电","kWh/天",120,"LED + 空调除湿，看设备铭牌或厂家数据"],
+  ["elec","电价","$/kWh",0.12,"BC Hydro 商业电价，含各项附加后估"],
+  ["co2","CO₂ 及其他","$/年",2000,""],
  ]},
  {t:"④ 人工", sub:"每年", f:[
-  ["fte","普工人数（全职）","人",4,"采摘、打叶、包装"],
+  ["fte","普工人数（全职）","人",1,"采摘、打叶、包装"],
   ["wage","普工时薪","$/小时",20,"BC 最低 $18.25"],
   ["hours","每人年工时","小时",2000,""],
   ["burden","雇主附加","%",18,"CPP、EI、WorkSafeBC、4% 假期工资"],
-  ["tech","种植技术员年薪","$/年",70000,"含附加"],
+  ["tech","种植技术员年薪","$/年",0,"自己管就填 0"],
  ]},
  {t:"⑤ 采后与包装", sub:"每盒", f:[
   ["pack","包装（盒、垫、标签）","$/盒",1.5,"礼盒可到 $3"],
@@ -173,14 +173,14 @@ const SECTIONS = [
   ["feeD","支付/平台手续费","%",3,""],
   ["priceR","超市零售价","$/盒",13,"货架价"],
   ["marR","超市毛利","%",35,"零售商拿走的比例"],
-  ["slotR","上架/促销费","$/年",8000,""],
+  ["slotR","上架/促销费","$/年",3000,""],
   ["priceF","餐厅批发价","$/盒",10,""],
   ["delF","餐厅配送","$/盒",0.4,""],
-  ["mkt","市场推广","$/年",15000,"拍摄、投放、试吃"],
+  ["mkt","市场推广","$/年",6000,"拍摄、投放、试吃"],
  ]},
 ];
 const DEF = {}; SECTIONS.forEach(s=>s.f.forEach(x=>DEF[x[0]]=x[3]));
-const KEY="mm-strawberry-v1";
+const KEY="mm-strawberry-v2";
 let V = {...DEF};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) V={...DEF,...s};}catch(e){}
 
@@ -199,13 +199,13 @@ const $=n=>"$"+(Math.abs(n)>=1000?Math.round(n).toLocaleString("en-CA"):n.toFixe
 const $m=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-CA");
 
 function model(v, yieldOverride){
-  const plants=v.area*v.density;
+  const plants=v.plants;
   const y=yieldOverride??v.yieldG;
   const kg=plants*y/1000*(v.gradeOk/100)*(1-v.loss/100);
   const boxes=v.boxG>0?kg*1000/v.boxG:0;
   const fixed=(v.life>0?v.capex/v.life:0)+v.rent+v.insure+v.interest+v.cert+v.admin+v.owner;
-  const grow=plants*v.plantCost*v.replant+v.area*v.media+v.bio;
-  const energy=v.heat+v.light+v.co2;
+  const grow=plants*v.plantCost*v.replant+plants*v.media+v.bio;
+  const energy=v.containers*v.kwh*365*v.elec+v.co2;
   const labor=v.fte*v.wage*v.hours*(1+v.burden/100)+v.tech;
   const post=boxes*(v.pack+v.cold);
   const total=fixed+grow+energy+labor+post;
