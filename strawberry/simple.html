@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>集装箱草莓成本速算</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3f5f8;--panel:#ffffff;--ink:#13213a;--fg:#1d2433;--muted:#667085;--line:#e0e5ec;--term:#c2006b;--chip:#e8ecf3;--good:#0a7a45;--bad:#c4321c;
+ --c1:#c2006b;--c2:#2f6fde;--c3:#d98a00;--c4:#0f9d8a;--c5:#7a5af8;
+ --display:"Archivo","Noto Sans SC",system-ui,sans-serif;--body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#0e131d;--panel:#161d2b;--ink:#e7ebf3;--fg:#d9dee8;--muted:#97a1b4;--line:#273044;--term:#ff5aaa;--chip:#222b3c;--good:#3ccf8a;--bad:#ff7a66;
+ --c1:#ff5aaa;--c2:#6b9bff;--c3:#ffb733;--c4:#3fd1bd;--c5:#a58cff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(24px,6vw,56px) max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px))}
+.back{font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--term)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--term);margin-top:18px}
+h1{font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:56ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-family:var(--display);font-size:16px;color:var(--ink);margin:0 0 10px}
+.fields{display:grid;gap:10px}
+.f{display:grid;grid-template-columns:1fr 132px;gap:10px;align-items:center}
+.f label{font-size:14px}
+.f label small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);overflow:hidden}
+.inp:focus-within{border-color:var(--term)}
+.inp input{width:100%;border:0;background:transparent;color:var(--ink);font:500 15px var(--mono);padding:8px;text-align:right;min-width:0}
+.inp input:focus{outline:none}
+.inp span{font-size:12px;color:var(--muted);padding-right:8px;white-space:nowrap}
+.results{position:sticky;top:12px}
+@media (max-width:760px){.results{position:static}}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.kpi .v{font:800 24px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi.hero{grid-column:1/-1}.kpi.hero .v{color:var(--term);font-size:34px}
+.kpi .v.pos{color:var(--good)}.kpi .v.neg{color:var(--bad)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 8px;background:var(--chip)}
+.bar i{display:block;height:100%}
+.legend{display:grid;gap:4px;font-size:13.5px}
+.legend div{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+button{font:500 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--term)}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 返回首页</a> &nbsp;·&nbsp; <a class="back" href="./">详细版测算 →</a>
+<div class="eyebrow">Project · Container-Farm Strawberries</div>
+<h1>集装箱草莓成本速算</h1>
+<p class="lead">填 11 个数字，算出每盒大概成本、保本价和全年利润。默认值只是示例，请换成你的真实报价。数据只保存在这台设备的浏览器里。</p>
+
+<div class="layout">
+<div>
+  <div class="card"><h2>产量</h2><div class="fields" id="g1"></div></div>
+  <div class="card"><h2>成本</h2><div class="fields" id="g2"></div></div>
+  <div class="card"><h2>售价</h2><div class="fields" id="g3"></div></div>
+</div>
+
+<div class="results">
+  <div class="card">
+    <div class="big">
+      <div class="kpi hero"><div class="l">每盒成本（也就是保本价）</div><div class="v" id="kCost">–</div></div>
+      <div class="kpi"><div class="l">全年可卖</div><div class="v" id="kBoxes">–</div></div>
+      <div class="kpi"><div class="l">全年总成本</div><div class="v" id="kTotal">–</div></div>
+      <div class="kpi"><div class="l">每盒利润</div><div class="v" id="kUnitP">–</div></div>
+      <div class="kpi"><div class="l">全年利润</div><div class="v" id="kProfit">–</div></div>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note">售价高于每盒成本才赚钱。所有金额为加元。</p>
+  </div>
+  <button id="reset">恢复示例数字</button>
+</div>
+</div>
+</div>
+
+<script>
+const G = {
+ g1:[["plants","总株数","株",5000,"5 个集装箱合计"],
+     ["yieldG","每株年产量","克",600,"问种苗或设备厂家，第一年保守估"],
+     ["sell","能卖出去的比例","%",75,"扣掉小果、坏果、损耗"],
+     ["boxG","每盒克数","克",250,"8 颗大果约 250 克"]],
+ g2:[["capex","设备总投资","$",500000,"集装箱、LED、空调、营养液系统"],
+     ["life","打算用几年","年",10,"总投资按年摊"],
+     ["elec","每月电费","$/月",2200,"5 个箱子合计"],
+     ["labor","每月人工","$/月",4000,"含你自己想拿的工资"],
+     ["other","每月其他","$/月",3000,"场地、种苗、营养液、保险、杂费"],
+     ["pack","每盒包装","$/盒",1.7,"盒子、垫、标签、冷链"]],
+ g3:[["price","平均售价","$/盒",30,"各渠道平均到手价"]],
+};
+const DEF={}; Object.values(G).flat().forEach(x=>DEF[x[0]]=x[3]);
+const KEY="mm-strawberry-simple";
+let V={...DEF}; try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) V={...DEF,...s};}catch(e){}
+for(const [id,list] of Object.entries(G)){
+  document.getElementById(id).innerHTML=list.map(([k,l,u,_,h])=>`<div class="f"><label for="${k}">${l}<small>${h}</small></label><div class="inp"><input id="${k}" type="number" inputmode="decimal" step="any" value="${V[k]}"><span>${u}</span></div></div>`).join("");
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(V))}catch(_){}}
+document.addEventListener("input",e=>{if(e.target.id in DEF){const n=parseFloat(e.target.value);V[e.target.id]=isFinite(n)?n:0;save();calc();}});
+document.getElementById("reset").onclick=()=>{V={...DEF};save();for(const k in V)document.getElementById(k).value=V[k];calc();};
+const $=n=>(n<0?"−":"")+"$"+(Math.abs(n)>=1000?Math.round(Math.abs(n)).toLocaleString("en-CA"):Math.abs(n).toFixed(2));
+const $m=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-CA");
+function calc(){
+  const v=V;
+  const boxes=v.boxG>0?v.plants*v.yieldG*(v.sell/100)/v.boxG:0;
+  const parts=[["设备折旧",v.life>0?v.capex/v.life:0,"--c1"],["电费",v.elec*12,"--c3"],["人工",v.labor*12,"--c2"],["其他",v.other*12,"--c4"],["包装",boxes*v.pack,"--c5"]];
+  const total=parts.reduce((a,p)=>a+p[1],0);
+  const unit=boxes>0?total/boxes:0;
+  const profit=boxes*v.price-total;
+  document.getElementById("kCost").textContent=boxes>0?$(unit):"–";
+  document.getElementById("kBoxes").textContent=Math.round(boxes).toLocaleString("en-CA")+" 盒";
+  document.getElementById("kTotal").textContent=$m(total);
+  const up=document.getElementById("kUnitP"); up.textContent=boxes>0?$(v.price-unit):"–"; up.className="v "+(v.price-unit>=0?"pos":"neg");
+  const p=document.getElementById("kProfit"); p.textContent=$m(profit); p.className="v "+(profit>=0?"pos":"neg");
+  document.getElementById("bar").innerHTML=parts.map(x=>`<i style="width:${total>0?x[1]/total*100:0}%;background:var(${x[2]})"></i>`).join("");
+  document.getElementById("legend").innerHTML=parts.map(x=>`<div><span><span class="sw" style="background:var(${x[2]})"></span>${x[0]}</span><span>${boxes>0?$(x[1]/boxes):"–"}/盒 · ${total>0?Math.round(x[1]/total*100):0}%</span></div>`).join("");
+}
+calc();
+</script>
+</body>
+</html>
