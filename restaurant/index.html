@@ -59,7 +59,6 @@ button:hover{border-color:var(--term)}
 <div class="layout">
 <div>
   <div class="card"><h2>基本数字</h2><div class="fields" id="g1"></div></div>
-  <div class="card"><h2>选填</h2><div class="fields" id="g2"></div><p class="note">填了客单价，会换算成每天要多少位客人；填了预计日营业额，会算出每月赚或亏多少。不用就填 0。</p></div>
 </div>
 
 <div class="results">
@@ -67,16 +66,13 @@ button:hover{border-color:var(--term)}
     <div class="hero">
       <div class="l">每天盈亏平衡营业额</div>
       <div class="v" id="kDay">–</div>
-      <div class="s" id="kGuests"></div>
     </div>
     <div class="big">
       <div class="kpi"><div class="l">每月固定开支</div><div class="v" id="kFix">–</div></div>
       <div class="kpi"><div class="l">每月保本营业额</div><div class="v" id="kMonth">–</div></div>
-      <div class="kpi"><div class="l">按预计营业额，每月</div><div class="v" id="kProfit">–</div></div>
-      <div class="kpi"><div class="l">安全边际</div><div class="v" id="kSafe">–</div></div>
     </div>
     <svg id="chart" viewBox="0 0 440 230" width="100%" role="img" aria-label="每日营业额与每月盈亏" style="margin-top:12px"></svg>
-    <p class="note">横轴是每天营业额，竖轴是每月盈亏。线穿过 0 的地方就是盈亏点。安全边际 = 预计营业额比保本线高出多少，越高越抗风险。</p>
+    <p class="note">横轴是每天营业额，竖轴是每月盈亏。线穿过 0 的地方就是盈亏点：左边亏，右边赚。</p>
   </div>
   <button id="reset">恢复示例数字</button>
 </div>
@@ -91,11 +87,9 @@ const G={
      ["util","月水电燃气","$/月",2500,""],
      ["other","其他固定开支","$/月",0,"保险、软件、营销、贷款等，没有填 0"],
      ["days","每月营业天数","天",28,""]],
- g2:[["ticket","客单价","$/人",35,""],
-     ["sales","预计每天营业额","$/天",3500,""]],
 };
 const DEF={}; Object.values(G).flat().forEach(x=>DEF[x[0]]=x[3]);
-const KEY="mm-breakeven-v1";
+const KEY="mm-breakeven-v2";
 let V={...DEF}; try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) V={...DEF,...s};}catch(e){}
 for(const [id,list] of Object.entries(G)){
   document.getElementById(id).innerHTML=list.map(([k,l,u,_,h])=>`<div class="f"><label for="${k}">${l}${h?`<small>${h}</small>`:""}</label><div class="inp"><input id="${k}" type="number" inputmode="decimal" step="any" value="${V[k]}"><span>${u}</span></div></div>`).join("");
@@ -114,14 +108,6 @@ function calc(){
   document.getElementById("kFix").textContent=$m(fixed);
   document.getElementById("kMonth").textContent=ok?$m(month):"–";
   document.getElementById("kDay").textContent=ok?$m(day):"毛利率要大于 0";
-  document.getElementById("kGuests").textContent=ok&&v.ticket>0?`约 ${Math.ceil(day/v.ticket)} 位客人 / 天（客单价 $${v.ticket}）`:"";
-  const pf=document.getElementById("kProfit"), sf=document.getElementById("kSafe");
-  if(v.sales>0){
-    const profit=v.sales*v.days*m-fixed;
-    pf.textContent=(profit>=0?"赚 ":"亏 ")+$m(Math.abs(profit)); pf.className="v "+(profit>=0?"pos":"neg");
-    const safe=ok?(v.sales-day)/v.sales:NaN;
-    sf.textContent=isFinite(safe)?(safe*100).toFixed(0)+"%":"–"; sf.className="v "+(safe>=0?"pos":"neg");
-  }else{pf.textContent="–";pf.className="v";sf.textContent="–";sf.className="v";}
   draw(ok,day,m,fixed);
 }
 
@@ -129,7 +115,7 @@ function draw(ok,day,m,fixed){
   const svg=document.getElementById("chart");
   if(!ok){svg.innerHTML="";return;}
   const W=440,H=230,L=54,R=26,T=14,B=30;
-  const xmax=Math.max(day*2,(V.sales||0)*1.2,1);
+  const xmax=Math.max(day*2,1);
   const f=x=>x*V.days*m-fixed;
   const ymin=f(0), ymax=Math.max(f(xmax),1);
   const X=x=>L+x/xmax*(W-L-R), Y=y=>T+(ymax-y)/(ymax-ymin)*(H-T-B);
@@ -142,7 +128,6 @@ function draw(ok,day,m,fixed){
   g+=`<line x1="${X(day)}" x2="${X(day)}" y1="${T}" y2="${H-B}" stroke="var(--term)" stroke-dasharray="4 4"/>`;
   g+=`<circle cx="${X(day)}" cy="${Y(0)}" r="5" fill="var(--term)"/>`;
   g+=`<text x="${X(day)+8}" y="${T+12}" style="fill:var(--term)">保本 ${$m(day)}/天</text>`;
-  if(V.sales>0){const p=f(V.sales);g+=`<circle cx="${X(V.sales)}" cy="${Y(p)}" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${X(V.sales)-8}" y="${Y(p)+(p>=0?-10:16)}" text-anchor="end" style="fill:var(--ink)">预计</text>`;}
   svg.innerHTML=g;
 }
 calc();
