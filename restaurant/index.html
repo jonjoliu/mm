@@ -86,10 +86,10 @@ const G={
      ["labor","月人工","$/月",20000,"含雇主附加"],
      ["util","月水电燃气","$/月",2500,""],
      ["other","其他固定开支","$/月",0,"保险、软件、营销、贷款等，没有填 0"],
-     ["days","每月营业天数","天",28,""]],
+     ["days","每月营业天数","天",30,""]],
 };
 const DEF={}; Object.values(G).flat().forEach(x=>DEF[x[0]]=x[3]);
-const KEY="mm-breakeven-v3";
+const KEY="mm-breakeven-v4";
 let V={...DEF}; try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) V={...DEF,...s};}catch(e){}
 for(const [id,list] of Object.entries(G)){
   document.getElementById(id).innerHTML=list.map(([k,l,u,_,h])=>`<div class="f"><label for="${k}">${l}${h?`<small>${h}</small>`:""}</label><div class="inp"><input id="${k}" type="number" inputmode="decimal" step="any" value="${V[k]}"><span>${u}</span></div></div>`).join("");
