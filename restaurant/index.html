@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>餐厅成本模型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3f5f8;--panel:#ffffff;--ink:#13213a;--fg:#1d2433;--muted:#667085;--line:#e0e5ec;--term:#c2006b;--chip:#e8ecf3;--good:#0a7a45;--warn:#b26b00;--bad:#c4321c;
+ --c1:#c2006b;--c2:#2f6fde;--c3:#d98a00;--c4:#0f9d8a;--c5:#7a5af8;--c6:#8a94a6;
+ --display:"Archivo","Noto Sans SC",system-ui,sans-serif;--body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#0e131d;--panel:#161d2b;--ink:#e7ebf3;--fg:#d9dee8;--muted:#97a1b4;--line:#273044;--term:#ff5aaa;--chip:#222b3c;--good:#3ccf8a;--warn:#ffb733;--bad:#ff7a66;
+ --c1:#ff5aaa;--c2:#6b9bff;--c3:#ffb733;--c4:#3fd1bd;--c5:#a58cff;--c6:#7d879a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(24px,6vw,56px) max(14px,env(safe-area-inset-right,0px)) 60px max(14px,env(safe-area-inset-left,0px))}
+.back{font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--term)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--term);margin-top:18px}
+h1{font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:58ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:780px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-family:var(--display);font-size:16px;color:var(--ink);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.card h2 .sub{font:500 12.5px var(--mono);color:var(--term)}
+.fields{display:grid;gap:10px}
+.f{display:grid;grid-template-columns:1fr 132px;gap:10px;align-items:center}
+.f label{font-size:14px}
+.f label small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);overflow:hidden}
+.inp:focus-within{border-color:var(--term)}
+.inp input{width:100%;border:0;background:transparent;color:var(--ink);font:500 15px var(--mono);padding:8px;text-align:right;min-width:0}
+.inp input:focus{outline:none}
+.inp span{font-size:12px;color:var(--muted);padding-right:8px;white-space:nowrap}
+.results{position:sticky;top:12px}
+@media (max-width:780px){.results{position:static}}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.kpi .v{font:800 22px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi.hero{grid-column:1/-1}.kpi.hero .v{font-size:32px}
+.pos{color:var(--good)!important}.neg{color:var(--bad)!important}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 10px;background:var(--chip)}
+.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:500;color:var(--muted);font-size:12.5px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.tag{font-size:11.5px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.hi{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+button{font:500 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--term)}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 返回首页</a>
+<div class="eyebrow">Project · Restaurant Cost Model</div>
+<h1>餐厅成本模型</h1>
+<p class="lead">按月算：填座位、翻台、客单价和各项开支，右边算出月营业额、月利润、每天要多少客人才保本，以及多久能回本。默认值只是一家 60 座小餐厅的示例数字，请换成你自己的。数据只保存在这台设备的浏览器里。</p>
+
+<div class="layout">
+<div>
+  <div class="card"><h2>营业额 <span class="sub" id="sRev"></span></h2><div class="fields" id="g1"></div></div>
+  <div class="card"><h2>变动成本 <span class="sub">随营业额走</span></h2><div class="fields" id="g2"></div></div>
+  <div class="card"><h2>每月固定开支 <span class="sub" id="sFix"></span></h2><div class="fields" id="g3"></div></div>
+  <div class="card"><h2>开店投资</h2><div class="fields" id="g4"></div></div>
+</div>
+
+<div class="results">
+  <div class="card">
+    <div class="big">
+      <div class="kpi hero"><div class="l">每月利润</div><div class="v" id="kProfit">–</div></div>
+      <div class="kpi"><div class="l">月营业额</div><div class="v" id="kRev">–</div></div>
+      <div class="kpi"><div class="l">利润率</div><div class="v" id="kMargin">–</div></div>
+      <div class="kpi"><div class="l">保本：每天堂食客人</div><div class="v" id="kBe">–</div></div>
+      <div class="kpi"><div class="l">投资回本</div><div class="v" id="kPay">–</div></div>
+    </div>
+    <p class="note" id="beNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>钱花在哪（占营业额）</h2>
+    <div class="bar" id="bar"></div>
+    <table><thead><tr><th>项目</th><th>每月</th><th>占比</th><th>行业常见</th></tr></thead><tbody id="tbl"></tbody></table>
+    <p class="note">"行业常见"是餐饮业常用的经验区间，不同业态差别很大，只作参考。食材 + 人工合称 prime cost，一般要压在 60–65% 以内。</p>
+  </div>
+  <button id="reset">恢复示例数字</button>
+</div>
+</div>
+</div>
+
+<script>
+const G = {
+ g1:[["seats","座位数","个",60,""],
+     ["turns","每天翻台率","次",1.5,"每个座位一天坐几轮客人"],
+     ["check","客单价","$/人",35,"每位客人平均消费，不含税和小费"],
+     ["days","每月营业天数","天",28,""],
+     ["deliv","外卖月营业额","$/月",15000,"没有就填 0"]],
+ g2:[["food","食材成本率","%",30,"食材 ÷ 营业额"],
+     ["plat","外卖平台抽成","%",25,"Uber Eats、DoorDash 等"],
+     ["card","刷卡手续费","%",2.5,"堂食部分"]],
+ g3:[["labor","人工","$/月",33000,"厨房 + 前厅，含雇主附加；BC 最低工资 $18.25"],
+     ["rent","租金","$/月",9000,"含物业费 / CAM"],
+     ["util","水电燃气","$/月",2500,""],
+     ["other","其他","$/月",4000,"保险、维修、营销、POS 软件、会计、杂费"]],
+ g4:[["capex","装修与设备投资","$",300000,"装修、厨房设备、家具、开业前费用"],
+     ["years","分几年摊","年",5,"一般按租约年限"]],
+};
+const DEF={}; Object.values(G).flat().forEach(x=>DEF[x[0]]=x[3]);
+const KEY="mm-restaurant-v1";
+let V={...DEF}; try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) V={...DEF,...s};}catch(e){}
+for(const [id,list] of Object.entries(G)){
+  document.getElementById(id).innerHTML=list.map(([k,l,u,_,h])=>`<div class="f"><label for="${k}">${l}${h?`<small>${h}</small>`:""}</label><div class="inp"><input id="${k}" type="number" inputmode="decimal" step="any" value="${V[k]}"><span>${u}</span></div></div>`).join("");
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(V))}catch(_){}}
+document.addEventListener("input",e=>{if(e.target.id in DEF){const n=parseFloat(e.target.value);V[e.target.id]=isFinite(n)?n:0;save();calc();}});
+document.getElementById("reset").onclick=()=>{V={...DEF};save();for(const k in V)document.getElementById(k).value=V[k];calc();};
+const $m=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-CA");
+const pct=n=>isFinite(n)?(n*100).toFixed(1)+"%":"–";
+
+function calc(){
+  const v=V;
+  const covers=v.seats*v.turns*v.days;
+  const dine=covers*v.check;
+  const rev=dine+v.deliv;
+  const food=rev*v.food/100, plat=v.deliv*v.plat/100, card=dine*v.card/100;
+  const amort=v.years>0?v.capex/(v.years*12):0;
+  const fixed=v.labor+v.rent+v.util+v.other;
+  const total=food+plat+card+fixed+amort;
+  const profit=rev-total;
+  const margin=rev>0?profit/rev:NaN;
+
+  const p=document.getElementById("kProfit"); p.textContent=$m(profit); p.className="v "+(profit>=0?"pos":"neg");
+  document.getElementById("kRev").textContent=$m(rev);
+  const mg=document.getElementById("kMargin"); mg.textContent=pct(margin); mg.className="v "+(margin>=0?"pos":"neg");
+  document.getElementById("sRev").textContent=$m(rev)+"/月 · "+Math.round(covers/(v.days||1))+" 位/天";
+  document.getElementById("sFix").textContent=$m(fixed)+"/月";
+
+  // breakeven: dine-in covers/day needed
+  const perCover=v.check*(1-v.food/100-v.card/100);
+  const delivContrib=v.deliv*(1-v.food/100-v.plat/100);
+  const need=(fixed+amort-delivContrib)/(perCover||NaN);
+  const beDay=need/(v.days||NaN);
+  const now=covers/(v.days||1);
+  document.getElementById("kBe").textContent=isFinite(beDay)&&perCover>0?Math.max(0,Math.ceil(beDay))+" 位":"–";
+  document.getElementById("beNote").textContent=isFinite(beDay)&&perCover>0
+    ?`现在每天约 ${Math.round(now)} 位，保本需要 ${Math.max(0,Math.ceil(beDay))} 位（相当于翻台率 ${(Math.max(0,beDay)/(v.seats||1)).toFixed(2)}）。每位堂食客人扣掉食材和手续费后贡献约 $${perCover.toFixed(2)}。`
+    :"客单价扣掉食材和手续费后没有剩余，怎么卖都不会保本。";
+  const cash=profit+amort;
+  document.getElementById("kPay").textContent=cash>0&&v.capex>0?(v.capex/cash/12).toFixed(1)+" 年":(v.capex>0?"回不了本":"–");
+
+  const rows=[
+    ["食材",food,"--c1",[28,35]],
+    ["人工",v.labor,"--c2",[25,35]],
+    ["租金",v.rent,"--c3",[6,10]],
+    ["水电燃气",v.util,"--c4",[3,5]],
+    ["外卖抽成 + 刷卡费",plat+card,"--c5",null],
+    ["其他",v.other,"--c6",[3,8]],
+    ["装修设备摊销",amort,"--c6",null],
+  ];
+  document.getElementById("bar").innerHTML=rows.map(r=>`<i style="width:${rev>0?Math.max(0,r[1])/Math.max(rev,total)*100:0}%;background:var(${r[2]})"></i>`).join("");
+  const tag=(share,b)=>{if(!b||!isFinite(share))return "–";const x=share*100;const cls=x<=b[1]?"ok":x<=b[1]*1.2?"hi":"bad";return `<span class="tag ${cls}">${b[0]}–${b[1]}%</span>`};
+  const prime=rev>0?(food+v.labor)/rev:NaN;
+  document.getElementById("tbl").innerHTML=rows.map(r=>`<tr><td><span class="sw" style="background:var(${r[2]})"></span>${r[0]}</td><td>${$m(r[1])}</td><td>${rev>0?pct(r[1]/rev):"–"}</td><td>${tag(rev>0?r[1]/rev:NaN,r[3])}</td></tr>`).join("")
+   +`<tr><td><b>Prime cost（食材 + 人工）</b></td><td>${$m(food+v.labor)}</td><td><b>${pct(prime)}</b></td><td>${tag(prime,[55,65])}</td></tr>`
+   +`<tr><td><b>利润</b></td><td class="${profit>=0?"pos":"neg"}">${$m(profit)}</td><td class="${profit>=0?"pos":"neg"}">${pct(margin)}</td><td style="color:var(--muted);font-size:12px">3–10%</td></tr>`;
+}
+calc();
+</script>
+</body>
+</html>
